@@ -1,0 +1,125 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Interview Mate AI</title>
+
+    <link rel="stylesheet" href="auth.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-left">
+
+        <div class="brand">
+            <i class="fa-solid fa-robot"></i>
+            Interview Mate <span>AI</span>
+        </div>
+
+        <h1>Welcome Back!</h1>
+
+        <p>
+            Your next opportunity starts here.
+            Continue preparing for your dream career
+            with your personal AI interview partner.
+        </p>
+
+        <div class="illustration">
+            <i class="fa-solid fa-user-tie"></i>
+            <div class="ai-icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+        </div>
+
+        <h3>Practice. Improve. Succeed.</h3>
+
+    </div>
+
+
+    <div class="auth-right">
+
+        <div class="form-box">
+
+            <h2>Login to Your Account</h2>
+
+            <p class="subtitle">
+                Enter your details to continue.
+            </p>
+
+            <form id="loginForm">
+
+                <label>Email Address</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required>
+                </div>
+
+
+                <label>Password</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required>
+
+                    <i class="fa-solid fa-eye toggle-password"
+                    onclick="togglePassword('loginPassword', this)"></i>
+                </div>
+
+
+                <div class="forgot">
+                    <a href="#" onclick="alert('Password reset will be available after backend integration.')">
+                        Forgot Password?
+                    </a>
+                </div>
+
+
+                <button type="submit" class="auth-btn">
+                    Login <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <p class="switch">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </p>
+
+            <div class="divider">OR</div>
+
+            <a href="index.html" class="back-home">
+                <i class="fa-solid fa-house"></i>
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="auth.js"></script>
+
+</body>
+</html>
+```

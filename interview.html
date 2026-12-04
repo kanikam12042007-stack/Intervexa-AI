@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Setup | Interview Mate AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <section class="setup-container">
+
+        <h1>Prepare for Your Interview</h1>
+
+        <p>Customize your AI-powered interview session.</p>
+
+        <div class="setup-card">
+
+            <label>Select Job Role</label>
+
+            <select id="role">
+                <option value="">Choose Job Role</option>
+                <option>Software Developer</option>
+                <option>Java Developer</option>
+                <option>Python Developer</option>
+                <option>Data Analyst</option>
+                <option>AI/ML Engineer</option>
+                <option>Web Developer</option>
+            </select>
+
+
+            <label>Select Interview Type</label>
+
+            <select id="type">
+                <option value="">Choose Interview Type</option>
+                <option>Technical Interview</option>
+                <option>HR Interview</option>
+                <option>Behavioral Interview</option>
+                <option>Mixed Interview</option>
+            </select>
+
+
+            <label>Select Difficulty</label>
+
+            <select id="difficulty">
+                <option value="">Choose Difficulty</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+            </select>
+
+
+            <label>Number of Questions</label>
+
+            <select id="questions">
+                <option value="5">5 Questions</option>
+                <option value="10">10 Questions</option>
+                <option value="15">15 Questions</option>
+                <option value="20">20 Questions</option>
+            </select>
+
+
+            <button onclick="beginInterview()">
+                Begin Interview →
+            </button>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        function beginInterview() {
+
+            let role = document.getElementById("role").value;
+
+            let type = document.getElementById("type").value;
+
+            let difficulty = document.getElementById("difficulty").value;
+
+            let questions = document.getElementById("questions").value;
+
+            if (role === "" || type === "" || difficulty === "") {
+
+                alert("Please complete all interview settings!");
+
+                return;
+
+            }
+
+            localStorage.setItem("role", role);
+            localStorage.setItem("type", type);
+            localStorage.setItem("difficulty", difficulty);
+            localStorage.setItem("questions", questions);
+
+            alert("Your interview settings are ready!");
+
+            window.location.href = "room.html";
+
+        }
+
+    </script>
+
+</body>
+</html>

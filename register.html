@@ -1,0 +1,142 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Interview Mate AI</title>
+
+    <link rel="stylesheet" href="auth.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-left">
+
+        <div class="brand">
+            <i class="fa-solid fa-robot"></i>
+            Interview Mate <span>AI</span>
+        </div>
+
+        <h1>Start Your Journey!</h1>
+
+        <p>
+            Build your confidence, improve your
+            communication and prepare for your
+            dream job with AI-powered interviews.
+        </p>
+
+        <div class="illustration">
+            <i class="fa-solid fa-user-graduate"></i>
+
+            <div class="ai-icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+        </div>
+
+        <h3>Your Future Starts Today.</h3>
+
+    </div>
+
+
+    <div class="auth-right">
+
+        <div class="form-box">
+
+            <h2>Create Your Account</h2>
+
+            <p class="subtitle">
+                Join Interview Mate AI today.
+            </p>
+
+            <form id="registerForm">
+
+                <label>Full Name</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-user"></i>
+
+                    <input type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                    required>
+                </div>
+
+
+                <label>Email Address</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    required>
+                </div>
+
+
+                <label>Password</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                    id="registerPassword"
+                    placeholder="Create password"
+                    minlength="6"
+                    required>
+
+                    <i class="fa-solid fa-eye toggle-password"
+                    onclick="togglePassword('registerPassword', this)"></i>
+                </div>
+
+
+                <label>Confirm Password</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm password"
+                    minlength="6"
+                    required>
+                </div>
+
+
+                <button type="submit" class="auth-btn">
+                    Create Account
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <p class="switch">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+            <a href="index.html" class="back-home">
+                <i class="fa-solid fa-house"></i>
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="auth.js"></script>
+
+</body>
+</html>
+```

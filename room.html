@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Interview Room</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .room {
+            min-height: 100vh;
+            padding: 40px 7%;
+            background: #080e20;
+        }
+
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .room-header h2 {
+            color: #9a75ff;
+        }
+
+        .timer {
+            background: #1b2445;
+            padding: 12px 22px;
+            border-radius: 20px;
+        }
+
+        .interview-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .ai-panel, .question-panel {
+            background: #121c39;
+            border: 1px solid #51438c;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .ai-icon {
+            font-size: 100px;
+            color: #9160ff;
+            margin: 30px;
+        }
+
+        .question-panel h2 {
+            color: #a982ff;
+            margin-bottom: 25px;
+        }
+
+        .question-panel p {
+            font-size: 19px;
+            line-height: 1.7;
+        }
+
+        .answer-box {
+            width: 100%;
+            height: 140px;
+            margin-top: 25px;
+            padding: 15px;
+            background: #080e20;
+            border: 1px solid #51438c;
+            color: white;
+            border-radius: 12px;
+            resize: vertical;
+        }
+
+        .room button {
+            padding: 13px 24px;
+            margin: 12px 5px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(90deg, #914bff, #328eff);
+            color: white;
+            cursor: pointer;
+        }
+
+        .room button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media(max-width: 750px) {
+            .interview-content {
+                grid-template-columns: 1fr;
+            }
+
+            .room-header {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="room">
+
+    <div class="room-header">
+
+        <h2>🤖 Interview Mate AI</h2>
+
+        <div class="timer">
+            ⏱ Time: <span id="time">00:00</span>
+        </div>
+
+    </div>
+
+    <div class="interview-content">
+
+        <div class="ai-panel">
+
+            <div class="ai-icon">🤖</div>
+
+            <h2>AI Interviewer</h2>
+
+            <p>Hello! Welcome to your interview.</p>
+
+            <p id="aiMessage">
+                I'm ready to evaluate your answers.
+            </p>
+
+            <button onclick="speakQuestion()">
+                🔊 Listen to Question
+            </button>
+
+        </div>
+
+
+        <div class="question-panel">
+
+            <h2>Interview Question</h2>
+
+            <p id="question">
+                Loading your first question...
+            </p>
+
+            <textarea
+                id="answer"
+                class="answer-box"
+                placeholder="Type your answer here...">
+            </textarea>
+
+            <div>
+
+                <button onclick="startListening()">
+                    🎤 Start Speaking
+                </button>
+
+                <button onclick="stopListening()">
+                    ⏹ Stop
+                </button>
+
+            </div>
+
+            <button onclick="nextQuestion()">
+                Next Question →
+            </button>
+
+            <p id="status"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+const questions = [
+    "Tell me about yourself.",
+    "What are your strengths and weaknesses?",
+    "Explain the difference between Java and Python.",
+    "What is Object Oriented Programming?",
+    "Why should we hire you?"
+];
+
+let currentQuestion = 0;
+
+let seconds = 0;
+
+let recognition;
+
+
+// LOAD INTERVIEW DETAILS
+
+let role = localStorage.getItem("role") || "Software Developer";
+
+document.getElementById("aiMessage").innerText =
+    "Your interview for " + role + " is ready. Let's begin!";
+
+showQuestion();
+
+
+// TIMER
+
+setInterval(() => {
+
+    seconds++;
+
+    let minutes = Math.floor(seconds / 60);
+
+    let remainingSeconds = seconds % 60;
+
+    document.getElementById("time").innerText =
+        String(minutes).padStart(2, "0") + ":" +
+        String(remainingSeconds).padStart(2, "0");
+
+}, 1000);
+
+
+// DISPLAY QUESTION
+
+function showQuestion() {
+
+    document.getElementById("question").innerText =
+        questions[currentQuestion];
+
+    document.getElementById("answer").value = "";
+
+    document.getElementById("status").innerText =
+        "Question " + (currentQuestion + 1) +
+        " of " + questions.length;
+
+}
+
+
+// TEXT TO SPEECH
+
+function speakQuestion() {
+
+    let text = questions[currentQuestion];
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "en-US";
+
+    speechSynthesis.speak(speech);
+
+}
+
+
+// VOICE RECOGNITION
+
+function startListening() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+
+        alert("Speech recognition is not supported. Please use Google Chrome.");
+
+        return;
+
+    }
+
+    recognition = new SpeechRecognition();
+
+    recognition.lang = "en-US";
+
+    recognition.continuous = true;
+
+    recognition.interimResults = true;
+
+    recognition.onresult = function(event) {
+
+        let transcript = "";
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+
+            transcript += event.results[i][0].transcript;
+
+        }
+
+        document.getElementById("answer").value = transcript;
+
+    };
+
+    recognition.onerror = function(event) {
+        document.getElementById("status").innerText =
+            "Microphone error: " + event.error;
+    };
+
+    recognition.start();
+
+    document.getElementById("status").innerText =
+        "Listening... Speak your answer.";
+
+}
+
+
+// STOP RECORDING
+
+function stopListening() {
+
+    if (recognition) {
+
+        recognition.stop();
+
+        document.getElementById("status").innerText =
+            "Recording stopped.";
+
+    }
+
+}
+
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+    if (currentQuestion < questions.length - 1) {
+
+        currentQuestion++;
+
+        showQuestion();
+
+    } else {
+
+        if (recognition) {
+            recognition.stop();
+        }
+
+        alert("Interview completed successfully!");
+
+        window.location.href = "result.html";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

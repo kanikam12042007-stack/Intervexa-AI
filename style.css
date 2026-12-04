@@ -1,0 +1,618 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #070d1c;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    background: rgba(8, 15, 35, 0.9);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.logo i {
+    color: #8855ff;
+    margin-right: 10px;
+}
+
+.logo b {
+    color: #875cff;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #d5d9ec;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #9870ff;
+}
+
+.profile-btn {
+    background: #171f3a;
+    color: white;
+    border: 1px solid #7652ff;
+    padding: 12px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 720px;
+    padding: 70px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background:
+        radial-gradient(circle at 80% 40%, #24205b 0%, transparent 35%),
+        linear-gradient(120deg, #080e20, #101735);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.welcome {
+    color: #9873ff;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #914cff, #3ba9ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.description {
+    color: #b7c0d8;
+    line-height: 1.8;
+    margin: 25px 0;
+    font-size: 15px;
+}
+
+
+/* FEATURE CARDS */
+
+.features {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #29365c;
+    padding: 22px 15px;
+    border-radius: 18px;
+    text-align: center;
+    width: 165px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #925dff;
+    background: rgba(132, 79, 255, 0.12);
+}
+
+.feature-card i {
+    font-size: 30px;
+    color: #8c61ff;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    font-size: 13px;
+}
+
+.feature-card p {
+    font-size: 12px;
+    color: #b5bcd2;
+    margin-top: 5px;
+}
+
+
+/* START BUTTON */
+
+.start-btn {
+    padding: 17px 35px;
+    background: linear-gradient(90deg, #914bff, #328eff);
+    border: none;
+    border-radius: 40px;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 30px rgba(112, 77, 255, 0.35);
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 5px 35px #6946ff;
+}
+
+.start-btn i {
+    margin-left: 20px;
+}
+
+.trust {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #aab5d3;
+}
+
+.trust i {
+    color: #8761ff;
+    margin-right: 8px;
+}
+
+
+/* AI ROBOT VISUAL */
+
+.hero-visual {
+    width: 48%;
+    min-height: 580px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.glow-circle {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: linear-gradient(135deg, #6b39ff, #158dff);
+    filter: blur(100px);
+    opacity: 0.3;
+    border-radius: 50%;
+}
+
+.robot-card {
+    position: relative;
+    z-index: 1;
+    width: 340px;
+    padding: 35px;
+    text-align: center;
+    background: rgba(21, 32, 66, 0.8);
+    border: 1px solid #6150c5;
+    border-radius: 30px;
+    box-shadow: 0 0 50px rgba(94, 75, 255, 0.2);
+    backdrop-filter: blur(15px);
+    animation: float 4s ease-in-out infinite;
+}
+
+.robot {
+    width: 150px;
+    height: 150px;
+    margin: auto auto 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #8c5cff, #148fff);
+    box-shadow: 0 0 40px rgba(93, 103, 255, 0.5);
+}
+
+.robot i {
+    font-size: 85px;
+    color: white;
+}
+
+.robot-card h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.robot-card p {
+    font-size: 13px;
+    color: #bfc8e0;
+    line-height: 1.7;
+}
+
+.robot-status {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #5effbd;
+}
+
+.robot-status span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #38e8a3;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+
+/* VOICE WAVE */
+
+.voice-wave {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    height: 40px;
+    margin-top: 15px;
+}
+
+.voice-wave span {
+    width: 4px;
+    height: 15px;
+    border-radius: 5px;
+    background: #8e65ff;
+    animation: wave 1s infinite ease-in-out;
+}
+
+.voice-wave span:nth-child(2n) {
+    animation-delay: 0.2s;
+}
+
+.voice-wave span:nth-child(3n) {
+    animation-delay: 0.4s;
+}
+
+
+/* CHAT BOX */
+
+.chat-box {
+    position: absolute;
+    top: 30px;
+    right: -10px;
+    background: rgba(40, 52, 93, 0.95);
+    padding: 18px;
+    border: 1px solid #637aff;
+    border-radius: 15px;
+    z-index: 3;
+    animation: float 3s infinite ease-in-out;
+}
+
+.chat-box i {
+    color: #8c75ff;
+    margin-right: 8px;
+}
+
+.chat-box p {
+    font-size: 13px;
+    display: inline;
+}
+
+
+/* PROGRESS CARD */
+
+.progress-card {
+    position: absolute;
+    bottom: -35px;
+    left: -60px;
+    width: 530px;
+    padding: 22px;
+    background: rgba(13, 23, 49, 0.97);
+    border: 1px solid #6255cc;
+    border-radius: 20px;
+    z-index: 4;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.progress-card h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.progress-card h3 i {
+    color: #7d65ff;
+    margin-right: 10px;
+}
+
+.progress-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.progress-circle {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #101a36 60%, transparent 61%),
+        conic-gradient(#28e9b0 0% 92%, #263457 92% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.skills p {
+    font-size: 12px;
+    margin: 12px 0;
+    color: #d7dcef;
+}
+
+.skills i {
+    color: #36e7ad;
+    margin-right: 8px;
+}
+
+.dream-job {
+    max-width: 130px;
+    text-align: center;
+}
+
+.dream-job i {
+    font-size: 28px;
+    color: #ffcb43;
+    margin-bottom: 10px;
+}
+
+.dream-job p {
+    font-size: 12px;
+    color: #cbd2e9;
+}
+
+
+/* ABOUT SECTION */
+
+.about {
+    text-align: center;
+    padding: 100px 15%;
+    background: #0b1226;
+}
+
+.section-tag {
+    color: #9867ff;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.about h2 {
+    font-size: 32px;
+    margin: 20px 0;
+}
+
+.about > p:last-child {
+    color: #aeb8d2;
+    line-height: 1.9;
+    max-width: 700px;
+    margin: auto;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #070b17;
+    border-top: 1px solid #202b4b;
+}
+
+footer h3 {
+    font-size: 22px;
+}
+
+footer h3 span {
+    color: #9364ff;
+}
+
+footer p {
+    color: #9ca8c7;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.copyright {
+    margin-top: 20px;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes wave {
+    0%, 100% {
+        height: 10px;
+    }
+
+    50% {
+        height: 30px;
+    }
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 1000px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+        margin-bottom: 80px;
+    }
+
+    .features {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .progress-card {
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(530px, 95%);
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+}
+
+@media(max-width: 600px) {
+
+    header {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding: 50px 5%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .robot-card {
+        width: 280px;
+    }
+
+    .progress-card {
+        padding: 15px;
+    }
+
+    .progress-content {
+        gap: 8px;
+    }
+
+    .progress-circle {
+        width: 70px;
+        height: 70px;
+        font-size: 17px;
+    }
+
+    .skills p {
+        font-size: 10px;
+    }
+
+    .dream-job p {
+        font-size: 10px;
+    }
+
+    .chat-box {
+        right: 0;
+    }
+
+}
+/* INTERVIEW SETUP PAGE */
+
+.setup-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    background:
+        radial-gradient(circle at top right, #30205d, transparent 40%),
+        #080e20;
+}
+
+.setup-container h1 {
+    font-size: 35px;
+    color: white;
+    text-align: center;
+}
+
+.setup-container > p {
+    color: #aeb8d2;
+    margin: 15px 0 30px;
+}
+
+.setup-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 35px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #51438c;
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(120,70,255,0.15);
+}
+
+.setup-card label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #c9c5e8;
+}
+
+.setup-card select {
+    width: 100%;
+    padding: 14px;
+    background: #151d38;
+    border: 1px solid #51438c;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.setup-card button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #914bff, #328eff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.setup-card button:hover {
+    opacity: 0.85;
+}

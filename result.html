@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Results | Interview Mate AI</title>
+
+    <link rel="stylesheet" href="result.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+        <h2>Interview Mate <span>AI</span></h2>
+
+        <a href="index.html" class="home-btn">Home</a>
+    </nav>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>Interview Performance Report</h1>
+            <p>Your interview summary and performance analysis</p>
+        </div>
+
+
+        <!-- SUCCESS MESSAGE -->
+
+        <div class="success-card">
+            <div class="success-icon">🏆</div>
+
+            <div>
+                <h2>Interview Completed!</h2>
+                <p>Congratulations! Here is your performance report.</p>
+            </div>
+        </div>
+
+
+        <!-- SCORE SECTION -->
+
+        <div class="score-section">
+
+            <div class="score-card main-score">
+                <h3>Overall Score</h3>
+
+                <div class="circle">
+                    <span id="overallScore">85%</span>
+                </div>
+
+                <h3 id="performanceText">Excellent Performance</h3>
+            </div>
+
+
+            <div class="score-card">
+                <h3>Technical Knowledge</h3>
+                <h1 id="technicalScore">90%</h1>
+                <p>Understanding of technical concepts</p>
+            </div>
+
+
+            <div class="score-card">
+                <h3>Communication Skills</h3>
+                <h1 id="communicationScore">80%</h1>
+                <p>Clarity and explanation skills</p>
+            </div>
+
+
+            <div class="score-card">
+                <h3>Confidence</h3>
+                <h1 id="confidenceScore">85%</h1>
+                <p>Confidence while answering</p>
+            </div>
+
+        </div>
+
+
+        <!-- PERFORMANCE ANALYSIS -->
+
+        <section class="section">
+
+            <h2>📊 Performance Analysis</h2>
+
+            <div class="analysis-card">
+
+                <div class="progress-item">
+                    <div class="progress-heading">
+                        <span>Technical Knowledge</span>
+                        <span>90%</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress technical"></div>
+                    </div>
+                </div>
+
+
+                <div class="progress-item">
+                    <div class="progress-heading">
+                        <span>Communication</span>
+                        <span>80%</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress communication"></div>
+                    </div>
+                </div>
+
+
+                <div class="progress-item">
+                    <div class="progress-heading">
+                        <span>Confidence</span>
+                        <span>85%</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress confidence"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STRENGTHS AND WEAKNESSES -->
+
+        <section class="section">
+
+            <h2>💡 Strengths & Improvements</h2>
+
+            <div class="feedback-grid">
+
+                <div class="feedback-card strengths">
+
+                    <h3>✅ Your Strengths</h3>
+
+                    <ul>
+                        <li>Good technical knowledge</li>
+                        <li>Clear understanding of concepts</li>
+                        <li>Good confidence</li>
+                        <li>Logical thinking</li>
+                    </ul>
+
+                </div>
+
+
+                <div class="feedback-card improvements">
+
+                    <h3>📈 Areas to Improve</h3>
+
+                    <ul>
+                        <li>Improve communication fluency</li>
+                        <li>Give more detailed answers</li>
+                        <li>Practice real-time interviews</li>
+                        <li>Improve answer structure</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI FEEDBACK -->
+
+        <section class="section">
+
+            <div class="ai-feedback">
+
+                <h2>🤖 AI Interview Feedback</h2>
+
+                <p>
+                    You have demonstrated good technical understanding
+                    and confidence during this practice interview.
+                    Continue practising communication and provide
+                    structured answers to improve your interview skills.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+            <button onclick="retryInterview()">
+                Try Again
+            </button>
+
+            <button onclick="goHome()" class="secondary-btn">
+                Back to Home
+            </button>
+
+        </div>
+
+        <p class="demo-note">
+            Demo report: Scores and feedback are sample values.
+            Actual AI evaluation will be connected during backend development.
+        </p>
+
+    </div>
+
+
+    <script src="result.js"></script>
+
+</body>
+
+</html>
